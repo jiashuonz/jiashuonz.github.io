@@ -6,17 +6,16 @@ const journalCoverSamples = {
 };
 
 const lifePhotos = {
-  melbourne: { file: "melbourne", en: "Melbourne, Australia", zh: "墨尔本 · 澳大利亚" },
-  whakapapa: { file: "whakapapa", en: "Whakapapa, New Zealand", zh: "Whakapapa · 新西兰" },
-  waitarere: { file: "waitarere", en: "Waitārere Beach, New Zealand", zh: "Waitārere Beach · 新西兰" },
-  year: { file: "new-zealand-year", en: "A sunny day in New Zealand", zh: "新西兰的晴天" },
-  fishing: { file: "fishing", en: "Coastline on a day out fishing", zh: "钓鱼那天的海岸" },
+  melbourne: { file: "melbourne", en: "Melbourne, Australia" },
+  whakapapa: { file: "whakapapa", en: "Whakapapa, New Zealand" },
+  waitarere: { file: "waitarere", en: "Waitārere Beach, New Zealand" },
+  year: { file: "new-zealand-year", en: "A sunny day in New Zealand" },
+  fishing: { file: "fishing", en: "Coastline on a day out fishing" },
 };
 
 window.academicProfile = {
   name: "Jiashuo Zhang",
   nickname: "Joshua",
-  nameZh: "张家硕",
   affiliation: "Plant & Food Research, Bioeconomy Science Institute",
   institutionUrl: "https://www.plantandfood.com/en-nz/",
   scholarId: "3RSBDkwAAAAJ",
@@ -29,24 +28,20 @@ window.academicProfile = {
   },
   education: [
     {
-      from: 2025, to: null, logos: ["pfr", "bioeconomy"], location: { en: "Palmerston North, New Zealand", zh: "新西兰 · 北帕默斯顿" }, url: "https://www.plantandfood.com/en-nz/",
+      from: 2025, to: null, logos: ["pfr", "bioeconomy"], location: { en: "Palmerston North, New Zealand" }, url: "https://www.plantandfood.com/en-nz/",
       en: { institution: "Plant & Food Research", program: "Doctoral Research", detail: "Bioeconomy Science Institute · New Zealand" },
-      zh: { institution: "Plant & Food Research", program: "博士研究", detail: "新西兰生物经济科学研究所（Bioeconomy Science Institute）" },
     },
     {
-      from: 2023, to: 2025, logos: ["hku"], location: { en: "Hong Kong", zh: "中国香港" }, url: "https://www.hku.hk/",
+      from: 2023, to: 2025, logos: ["hku"], location: { en: "Hong Kong" }, url: "https://www.hku.hk/",
       en: { institution: "The University of Hong Kong", program: "Doctoral Studies in Plant Physiology", detail: "" },
-      zh: { institution: "香港大学", program: "植物生理学 · 博士阶段", detail: "" },
     },
     {
-      from: 2020, to: 2023, logos: ["ucas", "ibcas"], location: { en: "Beijing, China", zh: "中国 · 北京" }, url: "https://english.ucas.ac.cn/",
+      from: 2020, to: 2023, logos: ["ucas", "ibcas"], location: { en: "Beijing, China" }, url: "https://english.ucas.ac.cn/",
       en: { institution: "University of Chinese Academy of Sciences", program: "Master’s in Developmental Biology", detail: "Institute of Botany, Chinese Academy of Sciences" },
-      zh: { institution: "中国科学院大学", program: "发育生物学 · 硕士", detail: "中国科学院植物研究所" },
     },
     {
-      from: 2016, to: 2020, logos: ["fafu"], location: { en: "Fuzhou, China", zh: "中国 · 福州" }, url: "https://www.fafu.edu.cn/",
+      from: 2016, to: 2020, logos: ["fafu"], location: { en: "Fuzhou, China" }, url: "https://www.fafu.edu.cn/",
       en: { institution: "Fujian Agriculture and Forestry University", program: "Bachelor’s in Forestry", detail: "" },
-      zh: { institution: "福建农林大学", program: "林学 · 本科", detail: "" },
     },
   ],
   // Detailed city visits and travel photos can be added alongside the confirmed regions.
@@ -55,59 +50,49 @@ window.academicProfile = {
     {
       date: "2026-11", photo: lifePhotos.fishing,
       en: "A relaxed day fishing and catching up at Brent’s place.",
-      zh: "在 Brent 家钓鱼、聊天，轻松过了一天。",
     },
     {
       date: "2026-11", photo: lifePhotos.waitarere,
       en: "Spent a day off at Waitārere Beach.",
-      zh: "在 Waitārere Beach 度过了一个休息日。",
     },
     {
       date: "2026-10", photo: lifePhotos.year,
       en: "One year in New Zealand!",
-      zh: "来新西兰一年啦！",
     },
     {
       date: "2026-08", photo: lifePhotos.melbourne,
       en: "Enjoyed a holiday in Melbourne.",
-      zh: "在墨尔本享受了一段假期。",
     },
     {
       date: "2026-08", photo: lifePhotos.whakapapa,
       en: "Went skiing at Whakapapa in New Zealand.",
-      zh: "去新西兰的 Whakapapa 滑雪了。",
     },
   ],
   travelPhotos: [
-    { file: "taiwan-coastal-railway", en: "Duoliang Station, Taitung", zh: "台东 · 多良车站" },
-    { file: "taipei", en: "Taipei", zh: "台北" },
-    { file: "hong-kong", en: "Hong Kong", zh: "香港" },
-    { file: "macao", en: "Macao", zh: "澳门" },
+    { file: "taiwan-coastal-railway", en: "Duoliang Station, Taitung" },
+    { file: "taipei", en: "Taipei" },
+    { file: "hong-kong", en: "Hong Kong" },
+    { file: "macao", en: "Macao" },
     lifePhotos.melbourne,
-    { file: "melbourne-city", en: "Puffing Billy Railway, Belgrave", zh: "贝尔格雷夫 · 普芬比利铁路" },
-    { file: "wellington", en: "Wellington, New Zealand", zh: "惠灵顿 · 新西兰" },
-    { file: "castlepoint", en: "Castlepoint, Wairarapa", zh: "怀拉拉帕 · Castlepoint" },
-    { file: "castlepoint-lighthouse", en: "Castle Point Lighthouse, Wairarapa", zh: "怀拉拉帕 · Castle Point 灯塔" },
+    { file: "melbourne-city", en: "Puffing Billy Railway, Belgrave" },
+    { file: "wellington", en: "Wellington, New Zealand" },
+    { file: "castlepoint", en: "Castlepoint, Wairarapa" },
+    { file: "castlepoint-lighthouse", en: "Castle Point Lighthouse, Wairarapa" },
     lifePhotos.waitarere,
-    { file: "tongariro", en: "Tongariro National Park, New Zealand", zh: "汤加里罗国家公园 · 新西兰" },
+    { file: "tongariro", en: "Tongariro National Park, New Zealand" },
     lifePhotos.whakapapa,
-    { file: "taranaki", en: "Taranaki Maunga, New Zealand", zh: "塔拉纳基山 · 新西兰" },
-    { file: "new-plymouth-beach", en: "Back Beach, New Plymouth", zh: "新普利茅斯 · Back Beach" },
-    { file: "new-plymouth", en: "New Plymouth, New Zealand", zh: "新普利茅斯 · 新西兰" },
-    { file: "new-plymouth-coast", en: "New Plymouth, New Zealand", zh: "新普利茅斯 · 新西兰" },
-    { file: "blue-spring", en: "Blue Spring, Putāruru", zh: "普塔鲁鲁 · 蓝泉" },
-    { file: "rotorua", en: "Rotorua, New Zealand", zh: "罗托鲁瓦 · 新西兰" },
-    { file: "napier", en: "Napier, New Zealand", zh: "纳皮尔 · 新西兰" },
+    { file: "taranaki", en: "Taranaki Maunga, New Zealand" },
+    { file: "new-plymouth-beach", en: "Back Beach, New Plymouth" },
+    { file: "new-plymouth", en: "New Plymouth, New Zealand" },
+    { file: "new-plymouth-coast", en: "New Plymouth, New Zealand" },
+    { file: "blue-spring", en: "Blue Spring, Putāruru" },
+    { file: "rotorua", en: "Rotorua, New Zealand" },
+    { file: "napier", en: "Napier, New Zealand" },
   ],
   en: {
     position: "Ph.D. Candidate",
     bio: "I am a PhD candidate in Plant Biology at Plant & Food Research, part of New Zealand’s Bioeconomy Science Institute. I study how plants respond to their environment and how the underlying molecular mechanisms have evolved.",
     research: ["Plant biology", "Nectary biology", "Circadian clock", "Evolutionary biology", "Plant–Pollinator Interactions", "Bioinformatics", "Comparative biology"],
-  },
-  zh: {
-    position: "博士候选人",
-    bio: "我在新西兰生物经济科学研究所旗下的 Plant & Food Research 攻读植物生物学博士，关注植物如何响应环境，以及相关分子调控机制如何演化。",
-    research: ["植物生物学", "蜜腺生物学", "生物钟", "进化生物学", "植物与传粉者互作", "生物信息学", "比较生物学"],
   },
   papers: [
     {
@@ -247,19 +232,16 @@ window.academicProfile = {
     {
       date: "2026-11",
       en: "I completed a nectar secretion monitoring experiment at AgResearch in Palmerston North.",
-      zh: "在 AgResearch 北帕默斯顿完成了花蜜分泌监测实验。",
       url: "./nectar-update.html",
     },
     {
       date: "2026-08",
       en: "Our study on how Arabidopsis keeps time across temperatures was published online in Developmental Cell.",
-      zh: "关于拟南芥如何在不同温度下维持生物钟计时的研究在 Developmental Cell 在线发表。",
       url: "https://doi.org/10.1016/j.devcel.2026.07.011",
     },
     {
       date: "2025-03",
       en: "Our seasonal and daily transcriptome atlas of alfalfa was published online in Plant, Cell & Environment.",
-      zh: "苜蓿跨季节与昼夜的转录组图谱研究在 Plant, Cell & Environment 在线发表。",
       url: "https://doi.org/10.1111/pce.15466",
     },
   ],
