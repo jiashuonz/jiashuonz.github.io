@@ -1,7 +1,6 @@
 const profile = window.academicProfile;
 const labels = {
   en: {
-    recentEducation: "Recent Education", allEducation: "View full education history",
     showDetails: "Show more details", hideDetails: "Show less", lifeNews: "Life News", travelPhotos: "Travel Photos",
     showMore: "Show more", previousPhoto: "Previous", nextPhoto: "Next", pausePhotos: "Pause", playPhotos: "Play",
     nectarUpdate: "Nectar Secretion Monitoring", nectarUpdateDate: "November 2026", growthRoom: "Plant growth room",
@@ -9,7 +8,7 @@ const labels = {
     backToUpdates: "Back to Recent Updates",
     skip: "Skip to content", nav: "Main navigation", home: "Home", projects: "Projects", asia: "Asia", oceania: "Oceania", newsLink: "View research updates", mapTitle: "Google Maps: work address", aboutTitle: "About Me",
     projectNav: "Research topics", nectaryTitle: "Nectary Biology", clockTitle: "Plant Circadian Clock",
-    pigmentTitle: "Photosynthetic Pigments and Ribosomal Translation", evolutionTitle: "Evolutionary Biology", bioinformaticsTitle: "Bioinformatics",
+    pigmentTitle: "Photosynthesis", evolutionTitle: "Evolutionary Biology", bioinformaticsTitle: "Bioinformatics",
     nectaryImage: "Nectar droplets on a green nectary", clockImage: "Arabidopsis flowers",
     pigmentImage: "Chlorophyll biosynthesis and photosystem–antenna assembly diagram",
     evolutionImage: "Ferns and moss in a forest", genomeImage: "Circular map of the Idesia polycarpa genome",
@@ -20,11 +19,11 @@ const labels = {
     idesiaImage: "Idesia leaves and fruit", pineappleImage: "A pineapple growing on the plant", eucalyptusImage: "Rose gum tree",
     research: "Research", researchTitle: "Research Interests", publications: "Publications",
     allPublications: "View on Google Scholar", news: "News", newsTitle: "Recent Updates",
-    selected: "Selected Publications", allPapers: "View all publications", education: "Education", life: "Life",
+    selected: "Selected Publications", allPapers: "View all publications", life: "Life",
     contact: "Contact", contactMe: "Contact Me", openMap: "View location on a map",
     emailPending: "Public contact email to be added.", cv: "CV", top: "Back to top", reference: "Design inspired by",
     present: "Present", subject: "Plant Biology", travelMap: "Travel Map", travelNotes: "Travel Notes",
-    visitedRegions: "Visited Regions", mainland: "Mainland China", elsewhere: "Other destinations",
+    visitedRegions: "Visited Regions", elsewhere: "Other destinations",
     travelEmpty: "Destinations and travel photos will appear here as they are added.",
     globeName: "Interactive travel globe", globeHelp: "Drag the globe or use the arrow keys to rotate it.",
     resetGlobe: "Reset view", globeUnavailable: "The interactive globe is unavailable.", mapCredit: "Map data from Natural Earth",
@@ -34,13 +33,12 @@ const labels = {
 const byId = (id) => document.getElementById(id);
 const currentPage = document.body.dataset.page;
 const themeButton = byId("theme");
-const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 const authorVariants = new Set([profile.name, "Jia-Shuo Zhang"]);
 const educationLogos = { pfr: "pfr.png", bioeconomy: "bioeconomy.svg", hku: "hku.svg", ucas: "ucas.png", ibcas: "ibcas.png", fafu: "fafu.png" };
 const photoMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let photoIndex = 0;
 let photosPlaying = !photoMotion.matches;
-let theme = loadPreference("academic-homepage-theme");
+let theme = loadPreference("academic-homepage-theme") === "light" ? "light" : "dark";
 
 function loadPreference(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -244,14 +242,12 @@ function setupTravelCarousel() {
 function renderEducation(copy) {
   const timeline = byId("education-list");
   if (!timeline) return;
-  const featured = timeline.hasAttribute("data-featured");
-  const entries = featured ? profile.education.slice(0, 2) : profile.education;
-  timeline.replaceChildren(...entries.map((record) => {
+  timeline.replaceChildren(...profile.education.map((record) => {
     const entry = record.en;
     const row = node("li", undefined, "education-row");
     const date = node("p", `${record.from}–${record.to || copy.present}`, "education-date");
     const content = node("div");
-    const heading = node(featured ? "h3" : "h2");
+    const heading = node("h3");
     heading.append(link(entry.institution, record.url));
     content.append(heading, node("p", entry.program, "education-program"));
     if (entry.detail) content.append(node("p", entry.detail, "education-detail"));
@@ -321,21 +317,19 @@ function renderRegions(copy) {
   }
 
   const all = window.visitedRegions;
-  const mainland = all.filter((region) => region.group === "mainland");
   const oceania = all.filter((region) => ["NZL", "AUS"].includes(region.id));
-  const asia = all.filter((region) => region.group !== "mainland" && !oceania.includes(region));
-  const asiaContent = node("div", undefined, "continent-places");
-  asiaContent.append(group("mainland", copy.mainland, mainland.length, regionButtons(mainland), false), regionButtons(asia));
+  const asia = all.filter((region) => !oceania.includes(region));
   list.replaceChildren(
-    group("asia", copy.asia, mainland.length + asia.length, asiaContent, true),
+    group("asia", copy.asia, asia.length, regionButtons(asia), true),
     group("oceania", copy.oceania, oceania.length, regionButtons(oceania), true),
   );
   if (active) byId("globe-selection").textContent = window.visitedRegions.find((region) => region.id === active).en;
 }
 
 function renderTheme() {
-  const dark = theme === "dark" || (!theme && systemTheme.matches);
-  if (theme) document.documentElement.dataset.theme = theme;
+  const dark = theme === "dark";
+  document.documentElement.dataset.theme = theme;
+  themeButton.firstElementChild.textContent = dark ? "☀" : "☾";
   themeButton.setAttribute("aria-pressed", String(dark));
   themeButton.setAttribute("aria-label", labels.en[dark ? "light" : "dark"]);
   themeButton.title = themeButton.getAttribute("aria-label");
@@ -406,7 +400,6 @@ themeButton.addEventListener("click", () => {
   renderTheme();
 });
 
-systemTheme.addEventListener("change", renderTheme);
 renderPapers();
 renderProjectPapers();
 renderPage();

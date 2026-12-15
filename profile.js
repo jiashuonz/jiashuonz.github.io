@@ -20,7 +20,7 @@ window.academicProfile = {
   institutionUrl: "https://www.plantandfood.com/en-nz/",
   scholarId: "3RSBDkwAAAAJ",
   email: "Jiashuo.Zhang@bioeconomy.nz",
-  address: ["Palmerston North", "New Zealand"],
+  address: ["Bioeconomy Science Institute", "Palmerston North", "New Zealand"],
   cv: "",
   projectPapers: {
     evolution: ["cao2021fad2", "cao2020cryptochrome"],
@@ -28,19 +28,19 @@ window.academicProfile = {
   },
   education: [
     {
-      from: 2025, to: null, logos: ["bioeconomy", "pfr"], location: { en: "Palmerston North, New Zealand" }, url: "https://www.plantandfood.com/en-nz/",
-      en: { institution: "Plant & Food Research", program: "Doctoral Research", detail: "Bioeconomy Science Institute · New Zealand" },
+      from: 2025, to: null, logos: ["pfr", "bioeconomy"], location: { en: "New Zealand" }, url: "https://www.plantandfood.com/en-nz/",
+      en: { institution: "Plant & Food Research", program: "Doctoral Research", detail: "Bioeconomy Science Institute" },
     },
     {
       from: 2023, to: 2025, logos: ["hku"], location: { en: "Hong Kong" }, url: "https://www.hku.hk/",
       en: { institution: "The University of Hong Kong", program: "Doctoral Studies in Plant Physiology", detail: "" },
     },
     {
-      from: 2020, to: 2023, logos: ["ucas", "ibcas"], location: { en: "Beijing, China" }, url: "https://english.ucas.ac.cn/",
+      from: 2020, to: 2023, logos: ["ucas", "ibcas"], location: { en: "Mainland China" }, url: "https://english.ucas.ac.cn/",
       en: { institution: "University of Chinese Academy of Sciences", program: "Master’s in Developmental Biology", detail: "Institute of Botany, Chinese Academy of Sciences" },
     },
     {
-      from: 2016, to: 2020, logos: ["fafu"], location: { en: "Fuzhou, China" }, url: "https://www.fafu.edu.cn/",
+      from: 2016, to: 2020, logos: ["fafu"], location: { en: "Mainland China" }, url: "https://www.fafu.edu.cn/",
       en: { institution: "Fujian Agriculture and Forestry University", program: "Bachelor’s in Forestry", detail: "" },
     },
   ],
