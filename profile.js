@@ -20,7 +20,7 @@ window.academicProfile = {
   institutionUrl: "https://www.plantandfood.com/en-nz/",
   scholarId: "3RSBDkwAAAAJ",
   email: "Jiashuo.Zhang@bioeconomy.nz",
-  address: ["Food Industry Science Centre", "Fitzherbert Science Centre", "23 Batchelar Road", "Palmerston North 4410", "New Zealand"],
+  address: ["Palmerston North", "New Zealand"],
   cv: "",
   projectPapers: {
     evolution: ["cao2021fad2", "cao2020cryptochrome"],
@@ -28,7 +28,7 @@ window.academicProfile = {
   },
   education: [
     {
-      from: 2025, to: null, logos: ["pfr", "bioeconomy"], location: { en: "Palmerston North, New Zealand" }, url: "https://www.plantandfood.com/en-nz/",
+      from: 2025, to: null, logos: ["bioeconomy", "pfr"], location: { en: "Palmerston North, New Zealand" }, url: "https://www.plantandfood.com/en-nz/",
       en: { institution: "Plant & Food Research", program: "Doctoral Research", detail: "Bioeconomy Science Institute · New Zealand" },
     },
     {
@@ -92,7 +92,7 @@ window.academicProfile = {
   en: {
     position: "Ph.D. Candidate",
     bio: "I am a PhD candidate in Plant Biology at Plant & Food Research, part of New Zealand’s Bioeconomy Science Institute. I study how plants respond to their environment and how the underlying molecular mechanisms have evolved.",
-    research: ["Plant biology", "Nectary biology", "Circadian clock", "Evolutionary biology", "Plant–Pollinator Interactions", "Bioinformatics", "Comparative biology"],
+    research: ["Plant biology", "Nectary biology", "Circadian clock", "Evolutionary biology", "Bioinformatics", "Comparative biology"],
   },
   papers: [
     {
