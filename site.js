@@ -35,9 +35,9 @@ const currentPage = document.body.dataset.page;
 const themeButton = byId("theme");
 const authorVariants = new Set([profile.name, "Jia-Shuo Zhang"]);
 const educationLogos = { pfr: "pfr.png", bioeconomy: "bioeconomy.svg", hku: "hku.svg", ucas: "ucas.png", ibcas: "ibcas.png", fafu: "fafu.png" };
-const photoMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let photoIndex = 0;
-let photosPlaying = !photoMotion.matches;
+let photosPlaying = !reducedMotion.matches;
 let theme = loadPreference("academic-homepage-theme") === "light" ? "light" : "dark";
 
 function loadPreference(key) {
@@ -198,7 +198,7 @@ function renderTravelPhotos(animate = false) {
   if (!slide || !profile.travelPhotos.length) return;
   const figure = updatePhoto(profile.travelPhotos[photoIndex], "life-photo");
   slide.replaceChildren(figure);
-  if (animate && !photoMotion.matches) figure.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 350, easing: "ease-out" });
+  if (animate && !reducedMotion.matches) figure.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 350, easing: "ease-out" });
   byId("travel-photo-counter").textContent = `${photoIndex + 1} / ${profile.travelPhotos.length}`;
   byId("travel-play").textContent = labels.en[photosPlaying ? "pausePhotos" : "playPhotos"];
   byId("travel-carousel-controls").hidden = profile.travelPhotos.length < 2;
@@ -400,7 +400,7 @@ function highlightNavigation() {
 }
 
 themeButton.addEventListener("click", () => {
-  theme = themeButton.getAttribute("aria-pressed") === "true" ? "light" : "dark";
+  theme = theme === "dark" ? "light" : "dark";
   savePreference("academic-homepage-theme", theme);
   renderTheme();
 });
