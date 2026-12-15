@@ -69,9 +69,9 @@ window.academicProfile = {
     },
   ],
   travelPhotos: [
-    { file: "taiwan-coastal-railway", en: "Duoliang Station, Taitung" },
-    { file: "taipei", en: "Taipei" },
     { file: "hong-kong", en: "Hong Kong" },
+    { file: "taipei", en: "Taipei" },
+    { file: "taiwan-coastal-railway", en: "Duoliang Station, Taitung" },
     { file: "macao", en: "Macao" },
     lifePhotos.melbourne,
     { file: "melbourne-city", en: "Puffing Billy Railway, Belgrave" },
@@ -229,10 +229,6 @@ window.academicProfile = {
     },
   ],
   news: [
-     {
-      date: "2027-01",
-      en: "I presented my research on mānuka nectar secretion at a seminar.",
-    },
     {
       date: "2026-11",
       en: "I completed a nectar secretion monitoring experiment at AgResearch in Palmerston North.",
