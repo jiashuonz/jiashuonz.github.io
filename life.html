@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Travel map and notes from Jiashuo Zhang.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#132018">
+    <title>Life · Jiashuo Zhang</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./profile.js" defer></script>
+    <script src="./visited-regions.js" defer></script>
+    <script src="./site.js" defer></script>
+    <script src="./vendor/d3-array.min.js" defer></script>
+    <script src="./vendor/d3-geo.min.js" defer></script>
+    <script src="./vendor/land.js" defer></script>
+    <script src="./vendor/borders.js" defer></script>
+    <script src="./globe.js" defer></script>
+  </head>
+  <body id="top" data-page="life">
+    <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
+    <header class="site-header">
+      <div class="frame header-inner">
+        <a class="wordmark" href="./index.html" id="wordmark">Jiashuo Zhang</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html" data-route="home" data-copy="home">Home</a>
+          <a href="./education.html" data-route="education" data-copy="education">Education</a>
+          <a href="./publications.html" data-route="publications" data-copy="publications">Publications</a>
+          <a href="./projects.html" data-route="projects" data-copy="projects">Projects</a>
+          <a href="./life.html" data-route="life" data-copy="life">Life</a>
+          <a href="./contact.html" data-route="contact" data-copy="contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button id="language" type="button" lang="zh-CN" aria-label="查看中文版" hidden>中文</button>
+          <button id="theme" type="button" aria-label="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="frame content detail-page life-page" tabindex="-1">
+      <div class="page-heading">
+        <h1 data-copy="life">Life</h1>
+        <div class="life-links">
+          <a href="#news" data-copy="lifeNews">Life News</a>
+          <a href="#travel-photos" data-copy="travelPhotos">Travel Photos</a>
+        </div>
+      </div>
+      <div class="life-grid">
+        <section class="life-card globe-card" aria-labelledby="globe-title">
+          <div class="globe-copy">
+            <h2 id="globe-title" data-copy="travelMap">Travel Map</h2>
+            <button id="reset-globe" type="button" data-copy="resetGlobe">Reset view</button>
+          </div>
+          <canvas id="travel-globe" tabindex="0" data-aria="globeName" aria-label="Interactive globe" aria-describedby="globe-help"></canvas>
+          <p id="globe-help" data-copy="globeHelp">Drag the globe or use the arrow keys to rotate it.</p>
+          <p id="globe-selection" class="globe-selection" aria-live="polite" hidden></p>
+          <p id="globe-unavailable" data-copy="globeUnavailable" hidden>The interactive globe is unavailable.</p>
+          <a class="map-credit" href="https://www.naturalearthdata.com/" data-copy="mapCredit">Map data from Natural Earth</a>
+        </section>
+        <section class="life-card travel-card" aria-labelledby="travel-title">
+          <h2 id="travel-title" data-copy="visitedRegions">Visited Regions</h2>
+          <p id="travel-empty" data-copy="travelEmpty">Destinations and travel photos will appear here as they are added.</p>
+          <div id="visited-list" class="visited-list"></div>
+          <ul id="trip-list" class="trip-list"></ul>
+        </section>
+      </div>
+      <section class="content-section" id="news" aria-labelledby="news-title" hidden>
+        <div class="section-heading"><h2 id="news-title" data-copy="lifeNews">Life News</h2></div>
+        <ul class="updates life-updates" id="news-list" data-news="lifeNews" data-visible="2"></ul>
+        <details class="news-disclosure" id="news-more" hidden>
+          <summary>
+            <span class="details-more" data-copy="showMore">Show more</span>
+            <span class="details-less" data-copy="hideDetails">Show less</span>
+          </summary>
+          <ul class="updates life-updates" id="news-more-list"></ul>
+        </details>
+      </section>
+      <section class="content-section" id="travel-photos" aria-labelledby="travel-photos-title" hidden>
+        <div class="section-heading"><h2 id="travel-photos-title" data-copy="travelPhotos">Travel Photos</h2></div>
+        <div class="travel-carousel" id="travel-carousel">
+          <div id="travel-photo-slide"></div>
+          <div class="travel-carousel-controls" id="travel-carousel-controls" hidden>
+            <button type="button" id="travel-previous" data-copy="previousPhoto" aria-controls="travel-photo-slide">Previous</button>
+            <span id="travel-photo-counter"></span>
+            <button type="button" id="travel-next" data-copy="nextPhoto" aria-controls="travel-photo-slide">Next</button>
+            <button type="button" id="travel-play" aria-controls="travel-photo-slide">Pause</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="frame site-footer">
+      <p>© <span id="footer-name">Jiashuo Zhang</span></p>
+      <p class="design-credit"><span data-copy="reference">Design inspired by</span> <a href="https://minimal-light-theme.yliu.me/">Minimal Light</a></p>
+      <a href="#top" data-copy="top">Back to top</a>
+    </footer>
+  </body>
+</html>
