@@ -229,6 +229,10 @@ window.academicProfile = {
     },
   ],
   news: [
+     {
+      date: "2027-01",
+      en: "I presented my research on mānuka nectar secretion at a seminar.",
+    },
     {
       date: "2026-11",
       en: "I completed a nectar secretion monitoring experiment at AgResearch in Palmerston North.",
