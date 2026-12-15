@@ -168,9 +168,7 @@ section[id] { scroll-margin-top: 5.25rem; }
   display: block;
   width: clamp(2.2rem, 3.6vw, 2.7rem);
   height: auto;
-  aspect-ratio: 1;
-  border: 1px solid #aebfa080;
-  border-radius: 50%;
+  filter: drop-shadow(0 1px 2px #0c17168c);
 }
 h1, h2, .paper-title { font-family: var(--serif); }
 h1 { font-size: clamp(1.9rem, 3.35vw, 2.7rem); font-weight: 650; line-height: 1.13; letter-spacing: -.04em; }
@@ -480,6 +478,7 @@ main { flex: 1; }
 }
 .globe-card :focus-visible { outline-color: #daedc0; }
 .globe-copy { display: flex; gap: .65rem 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.globe-controls { display: flex; flex-wrap: wrap; gap: .4rem; }
 .globe-copy button {
   color: inherit; border: 1px solid #a7c1a6; border-radius: .3rem; background: transparent;
   cursor: pointer; padding: .26rem .5rem; min-height: 2.35rem; font-size: .875rem;

@@ -46,7 +46,10 @@
         <section class="life-card globe-card" aria-labelledby="globe-title">
           <div class="globe-copy">
             <h2 id="globe-title" data-copy="travelMap">Travel Map</h2>
-            <button id="reset-globe" type="button" data-copy="resetGlobe">Reset view</button>
+            <div class="globe-controls">
+              <button id="spin-globe" type="button" hidden>Pause rotation</button>
+              <button id="reset-globe" type="button" data-copy="resetGlobe">Reset view</button>
+            </div>
           </div>
           <canvas id="travel-globe" tabindex="0" data-aria="globeName" aria-label="Interactive globe" aria-describedby="globe-help"></canvas>
           <p id="globe-help" data-copy="globeHelp">Drag the globe or use the arrow keys to rotate it.</p>

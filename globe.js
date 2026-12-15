@@ -1,5 +1,6 @@
 const canvas = document.getElementById("travel-globe");
 const reset = document.getElementById("reset-globe");
+const spin = document.getElementById("spin-globe");
 const help = document.getElementById("globe-help");
 const unavailable = document.getElementById("globe-unavailable");
 const context = canvas.getContext("2d");
@@ -20,6 +21,10 @@ if (context && window.d3?.geoOrthographic && window.travelLand) {
   let activeTrip = -1;
   let activeRegion = null;
   let frame = null;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let spinning = !reducedMotion.matches;
+  let inView = false;
+  let lastSpin = null;
 
   function paintShape(shape, fill, stroke) {
     context.beginPath();
@@ -89,11 +94,44 @@ if (context && window.d3?.geoOrthographic && window.travelLand) {
 
   function queueDraw() {
     if (frame !== null) return;
-    frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame((now) => {
       frame = null;
+      const canSpin = spinning && inView && !document.hidden && !pointer;
+      if (canSpin && lastSpin !== null && now - lastSpin < 30) {
+        queueDraw();
+        return;
+      }
+      if (canSpin && lastSpin !== null) {
+        center[0] = (center[0] - Math.min(now - lastSpin, 100) * .006) % 360;
+      }
+      lastSpin = canSpin ? now : null;
       draw();
+      if (canSpin) queueDraw();
     });
   }
+
+  function setSpinning(enabled) {
+    spinning = enabled;
+    lastSpin = null;
+    spin.textContent = enabled ? "Pause rotation" : "Resume rotation";
+    queueDraw();
+  }
+
+  spin.hidden = false;
+  setSpinning(spinning);
+  spin.addEventListener("click", () => setSpinning(!spinning));
+  reducedMotion.addEventListener("change", (event) => {
+    if (event.matches) setSpinning(false);
+  });
+  document.addEventListener("visibilitychange", () => {
+    lastSpin = null;
+    if (!document.hidden) queueDraw();
+  });
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    lastSpin = null;
+    if (inView) queueDraw();
+  }).observe(canvas);
 
   function turn(dx, dy) {
     center[0] = (center[0] + dx) % 360;
@@ -103,6 +141,7 @@ if (context && window.d3?.geoOrthographic && window.travelLand) {
 
   canvas.addEventListener("pointerdown", (event) => {
     if (pointer || event.button !== 0) return;
+    setSpinning(false);
     pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
     canvas.setPointerCapture(event.pointerId);
     canvas.classList.add("is-dragging");
@@ -122,6 +161,7 @@ if (context && window.d3?.geoOrthographic && window.travelLand) {
   canvas.addEventListener("keydown", (event) => {
     if (!moves[event.key]) return;
     event.preventDefault();
+    setSpinning(false);
     turn(...moves[event.key]);
   });
   reset.addEventListener("click", () => {
@@ -137,6 +177,7 @@ if (context && window.d3?.geoOrthographic && window.travelLand) {
     if (!button) return;
     const region = regions.find((entry) => entry.id === button.dataset.region);
     if (!region) return;
+    setSpinning(false);
     for (const item of visitedList.querySelectorAll("[data-region]")) item.setAttribute("aria-pressed", String(item === button));
     activeRegion = region;
     activeTrip = -1;
@@ -151,6 +192,7 @@ if (context && window.d3?.geoOrthographic && window.travelLand) {
     const index = Number(button.dataset.trip);
     const trip = trips[index];
     if (!trip || ![trip.longitude, trip.latitude].every(Number.isFinite)) return;
+    setSpinning(false);
     activeTrip = index;
     center = [-trip.longitude, -trip.latitude];
     queueDraw();
