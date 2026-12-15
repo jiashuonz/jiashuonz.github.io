@@ -185,14 +185,15 @@ h1 { font-size: clamp(1.9rem, 3.35vw, 2.7rem); font-weight: 650; line-height: 1.
 }
 .profile-links a:hover { background: #e0eddb28; }
 
-.intro-copy { max-width: 42rem; }
+.intro-copy { min-width: 0; }
 h2 { font-size: clamp(1.62rem, 3.3vw, 2.15rem); line-height: 1.2; font-weight: 650; letter-spacing: -.025em; }
 .bio { margin-top: 1rem; max-width: 42rem; color: var(--hero-muted); font-size: 1.04rem; line-height: 1.72; }
 .intro-sections {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  gap: clamp(1.25rem, 5vw, 4rem);
-  padding-block: 1.45rem 3rem;
+  gap: 1.25rem clamp(1.15rem, 3vw, 2.5rem);
+  margin-top: 1.25rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--hero-rule);
 }
 .intro-sections h2 { font-size: 1.4rem; }
@@ -234,6 +235,13 @@ h2 { font-size: clamp(1.62rem, 3.3vw, 2.15rem); line-height: 1.2; font-weight: 6
   margin-top: .15rem;
   color: var(--hero-muted);
   font-size: .83rem;
+}
+.education-more { margin-top: .55rem; }
+.education-more summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--hero-muted);
+  font-size: .87rem;
 }
 
 .content { max-width: 56rem; padding-block: .1rem 1.15rem; }
@@ -332,7 +340,6 @@ h2 { font-size: clamp(1.62rem, 3.3vw, 2.15rem); line-height: 1.2; font-weight: 6
   .intro::before { left: 0; background-position: center 45%; }
   .intro::after { background: linear-gradient(180deg, #111d1780, #14221bd9 43%, #15231df5); }
   .bio { font-size: 1rem; }
-  .intro-sections { grid-template-columns: minmax(0, 1fr); }
   .content-section { padding-block: 2rem 1.2rem; }
   .paper-row { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .paper-stamp {
@@ -347,6 +354,10 @@ h2 { font-size: clamp(1.62rem, 3.3vw, 2.15rem); line-height: 1.2; font-weight: 6
   }
   .update-row { grid-template-columns: 3.4rem minmax(0, 1fr); gap: .7rem; }
   .design-credit { order: 2; width: 100%; }
+}
+
+@media (max-width: 60rem) {
+  .intro-sections { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

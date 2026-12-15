@@ -242,7 +242,7 @@ function setupTravelCarousel() {
 function renderEducation(copy) {
   const timeline = byId("education-list");
   if (!timeline) return;
-  timeline.replaceChildren(...profile.education.map((record) => {
+  const rows = profile.education.map((record) => {
     const entry = record.en;
     const row = node("li", undefined, "education-row");
     const date = node("p", `${record.from}–${record.to || copy.present}`, "education-date");
@@ -263,7 +263,11 @@ function renderEducation(copy) {
     }
     row.append(date, content, logos);
     return row;
-  }));
+  });
+  const [latest, ...earlier] = rows;
+  timeline.replaceChildren(...(latest ? [latest] : []));
+  byId("earlier-education-list").replaceChildren(...earlier);
+  byId("education-more").hidden = earlier.length === 0;
 }
 
 function renderTrips() {
@@ -346,9 +350,10 @@ function renderPage() {
   document.querySelectorAll("[data-aria]").forEach((item) => { item.setAttribute("aria-label", copy[item.dataset.aria]); });
   document.querySelectorAll("img[data-alt]").forEach((item) => { item.alt = copy[item.dataset.alt]; });
   byId("wordmark").textContent = baseName;
-  for (const id of ["name", "contact-name", "footer-name"]) {
-    if (byId(id)) byId(id).textContent = name;
+  for (const id of ["name", "contact-name"]) {
+    if (byId(id)) byId(id).textContent = profile.nickname || baseName;
   }
+  if (byId("footer-name")) byId("footer-name").textContent = name;
   if (currentPage === "home") {
     byId("portrait").alt = `Portrait of ${name}`;
     byId("bio").textContent = entry.bio;
