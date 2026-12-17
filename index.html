@@ -98,5 +98,99 @@
       <p class="design-credit"><span data-copy="reference">Design inspired by</span> <a href="https://minimal-light-theme.yliu.me/">Minimal Light</a></p>
       <a href="#top" data-copy="top">Back to top</a>
     </footer>
+    <style>
+  .christmas-welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    pointer-events: none;
+    animation: christmas-fade 5s ease both;
+  }
+
+  .christmas-card {
+    z-index: 1;
+    margin: 1rem;
+    padding: 1rem 1.8rem;
+    border: 1px solid #c7d6bd80;
+    border-radius: 1rem;
+    background: #14261aee;
+    color: #fff8e9;
+    text-align: center;
+    font: 700 clamp(1.6rem, 5vw, 2.8rem) Georgia, serif;
+  }
+
+  .christmas-tree {
+    display: block;
+    margin-bottom: .35rem;
+  }
+
+  .christmas-flake {
+    position: absolute;
+    top: -2rem;
+    left: var(--left);
+    color: white;
+    font-size: var(--size);
+    animation: christmas-fall var(--speed) linear var(--delay) infinite;
+  }
+
+  @keyframes christmas-fall {
+    to { transform: translate(2rem, calc(100vh + 4rem)); }
+  }
+
+  @keyframes christmas-fade {
+    0%, 100% { opacity: 0; }
+    12%, 80% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .christmas-flake { display: none; }
+    .christmas-welcome { animation: none; }
+  }
+</style>
+
+<script>
+  (() => {
+    const key = "jiashuonz-christmas-2026";
+
+    try {
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(key, "seen");
+    } catch {
+      // If browser storage is blocked, the greeting can replay on refresh.
+    }
+
+    const welcome = document.createElement("div");
+    welcome.className = "christmas-welcome";
+    welcome.innerHTML = `
+      <p class="christmas-card">
+        <span class="christmas-tree" aria-hidden="true">🎄</span>
+        Merry Christmas!
+      </p>`;
+
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const snow = document.createElement("div");
+      snow.setAttribute("aria-hidden", "true");
+
+      for (let i = 0; i < 36; i++) {
+        const flake = document.createElement("span");
+        flake.className = "christmas-flake";
+        flake.textContent = "❄";
+        flake.style.setProperty("--left", `${Math.random() * 100}%`);
+        flake.style.setProperty("--size", `${8 + Math.random() * 14}px`);
+        flake.style.setProperty("--speed", `${3 + Math.random() * 4}s`);
+        flake.style.setProperty("--delay", `${-Math.random() * 7}s`);
+        snow.append(flake);
+      }
+
+      welcome.append(snow);
+    }
+
+    document.body.append(welcome);
+    setTimeout(() => welcome.remove(), 5000);
+  })();
+</script>
   </body>
 </html>
