@@ -153,39 +153,77 @@
 
 <script>
   (() => {
-    const key = "jiashuonz-christmas-2026";
+    const today = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Pacific/Auckland",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(new Date());
 
+    const year = Number(today.find(part => part.type === "year").value);
+    const month = Number(today.find(part => part.type === "month").value);
+    const day = Number(today.find(part => part.type === "day").value);
+
+    let holiday;
+    if (month === 12 && day <= 30) {
+      holiday = { id: `christmas-${year}`, text: "Merry Christmas!", icon: "🎄" };
+    } else if ((month === 12 && day === 31) || (month === 1 && day <= 3)) {
+      const newYear = month === 12 ? year + 1 : year;
+      holiday = { id: `new-year-${newYear}`, text: "Happy New Year!", icon: "🎆" };
+    } else if (month === 1 && day === 4) {
+      holiday = { id: `birthday-${year}`, text: "Happy Birthday!", icon: "🎂" };
+    } else {
+      return;
+    }
+
+    const key = `jiashuonz-${holiday.id}`;
     try {
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "seen");
     } catch {
-      // If browser storage is blocked, the greeting can replay on refresh.
+      // The greeting can replay if browser storage is unavailable.
     }
 
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const welcome = document.createElement("div");
     welcome.className = "christmas-welcome";
     welcome.innerHTML = `
       <p class="christmas-card">
-        <span class="christmas-tree" aria-hidden="true">🎄</span>
-        Merry Christmas!
+        <span class="christmas-tree" aria-hidden="true">${holiday.icon}</span>
+        ${holiday.text}
       </p>`;
 
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const snow = document.createElement("div");
-      snow.setAttribute("aria-hidden", "true");
-
-      for (let i = 0; i < 36; i++) {
-        const flake = document.createElement("span");
-        flake.className = "christmas-flake";
-        flake.textContent = "❄";
-        flake.style.setProperty("--left", `${Math.random() * 100}%`);
-        flake.style.setProperty("--size", `${8 + Math.random() * 14}px`);
-        flake.style.setProperty("--speed", `${3 + Math.random() * 4}s`);
-        flake.style.setProperty("--delay", `${-Math.random() * 7}s`);
-        snow.append(flake);
+    if (!reducedMotion) {
+      if (holiday.id.startsWith("birthday-")) {
+        welcome.querySelector(".christmas-tree").animate(
+          [
+            { transform: "translateY(10px) scale(.75)" },
+            { transform: "translateY(-8px) scale(1.12)" },
+            { transform: "translateY(0) scale(1)" },
+          ],
+          { duration: 720, easing: "ease-out" }
+        );
       }
 
-      welcome.append(snow);
+      const particles = document.createElement("div");
+      particles.setAttribute("aria-hidden", "true");
+      const isChristmas = holiday.id.startsWith("christmas-");
+      const colors = ["#ffd166", "#ff8fab", "#9bf6ff", "#caffbf"];
+
+      for (let i = 0; i < 36; i++) {
+        const particle = document.createElement("span");
+        particle.className = "christmas-flake";
+        particle.textContent = isChristmas ? "❄" : ["◆", "✦", "▪"][i % 3];
+        if (!isChristmas) particle.style.color = colors[i % colors.length];
+
+        particle.style.setProperty("--left", `${Math.random() * 100}%`);
+        particle.style.setProperty("--size", `${8 + Math.random() * 14}px`);
+        particle.style.setProperty("--speed", `${3 + Math.random() * 4}s`);
+        particle.style.setProperty("--delay", `${-Math.random() * 7}s`);
+        particles.append(particle);
+      }
+
+      welcome.append(particles);
     }
 
     document.body.append(welcome);
